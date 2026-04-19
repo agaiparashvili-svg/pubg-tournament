@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PUBG Mobile — გუნდის რეგისტრაცია</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',sans-serif;background:#0f0f0f;color:#e8e0d4;min-height:100vh;padding:2rem 1rem}
+:root{
+  --gold:#BA7517;
+  --gold-bg:rgba(186,117,23,.1);
+  --gold-border:rgba(186,117,23,.3);
+  --cond:'Barlow Condensed',sans-serif;
+  --bg:#0f0f0f;
+  --bg2:#181818;
+  --bg3:#222;
+  --border:#2e2e2e;
+  --border2:#3a3a3a;
+  --text:#e8e0d4;
+  --text2:#888;
+  --text3:#555;
+}
+.wrap{max-width:660px;margin:0 auto}
+.game-tag{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold);background:var(--gold-bg);border:0.5px solid var(--gold-border);padding:4px 10px;border-radius:4px;display:inline-block;margin-bottom:.75rem;text-transform:uppercase}
+h1{font-family:var(--cond);font-size:42px;font-weight:700;color:var(--text);line-height:1;margin-bottom:1.75rem}
+h1 em{font-style:normal;color:var(--gold)}
+.sec-label{font-family:var(--cond);font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text2);text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:0.5px solid var(--border)}
+label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
+label .req{color:var(--gold)}
+input[type=text],input[type=email],input[type=tel]{width:100%;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);background:var(--bg2);border:0.5px solid var(--border);border-radius:6px;padding:9px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(186,117,23,.12)}
+input.err{border-color:#c0392b !important;box-shadow:0 0 0 3px rgba(192,57,43,.12) !important}
+.field{margin-bottom:12px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.divider{height:.5px;background:var(--border);margin:1.5rem 0}
+
+.player-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:10px;transition:border-color .2s}
+.player-card.is-captain{border-color:var(--gold)}
+.player-card.is-reserve{border-color:var(--border2)}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:.875rem}
+.card-num{font-family:var(--cond);font-size:22px;font-weight:700;color:var(--gold);line-height:1;min-width:28px}
+.card-title{font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--text);text-transform:uppercase;flex:1}
+.role-badges{display:flex;gap:6px}
+.role-badge{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+.badge-captain{background:var(--gold-bg);color:var(--gold);border:0.5px solid var(--gold-border)}
+.badge-reserve{background:rgba(255,255,255,.04);color:var(--text2);border:0.5px solid var(--border2)}
+
+.card-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-fields .field{margin:0}
+.card-fields .field.full{grid-column:span 2}
+
+.plat-chips{display:flex;gap:6px;flex-wrap:wrap}
+.plat-chip{position:relative}
+.plat-chip input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+.plat-chip label{display:inline-flex;align-items:center;padding:6px 13px;background:var(--bg3);border:0.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all .15s;letter-spacing:0}
+.plat-chip input:checked+label{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);font-weight:600}
+
+.role-row{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
+.role-check{display:flex;align-items:center;gap:7px;cursor:pointer}
+.role-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--gold);cursor:pointer;flex-shrink:0}
+.role-check span{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
+.role-check.cap-on span{color:var(--gold)}
+.role-check.res-on span{color:var(--text)}
+
+.agree-row{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:var(--bg2);border:0.5px solid var(--border);border-radius:6px;margin-bottom:8px}
+.agree-row input[type=checkbox]{width:15px;height:15px;flex-shrink:0;margin-top:2px;accent-color:var(--gold)}
+.agree-row label{font-size:13px;color:var(--text2);line-height:1.55;margin:0;cursor:pointer}
+
+.submit-btn{width:100%;font-family:var(--cond);font-size:20px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--gold);border:none;padding:14px;border-radius:6px;cursor:pointer;transition:background .15s;margin-top:1.25rem}
+.submit-btn:hover{background:#8a540a}
+
+.social-footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:1.75rem;padding-top:1.25rem;border-top:0.5px solid var(--border)}
+.social-link{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:0.5px solid var(--border2);border-radius:6px;font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:all .15s}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+
+.success{display:none;text-align:center;padding:4rem 1rem}
+.s-check{width:60px;height:60px;border-radius:50%;background:var(--gold-bg);border:0.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:28px;color:var(--gold)}
+.success h2{font-family:var(--cond);font-size:36px;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.reg-code{font-family:var(--cond);font-size:13px;letter-spacing:.12em;color:var(--gold);background:var(--gold-bg);border:0.5px solid var(--gold-border);display:inline-block;padding:6px 20px;border-radius:4px;margin:.875rem 0}
+.success p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
+
+@media(max-width:520px){
+  .field-row,.card-fields{grid-template-columns:1fr}
+  .card-fields .field.full{grid-column:span 1}
+  .social-footer{flex-direction:column;gap:8px}
+  .social-link{width:100%;justify-content:center}
+  h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="formWrap">
+  <div class="game-tag">PUBG Mobile — ტურნირი</div>
+  <h1>ᲒᲣᲜᲓᲘᲡ <em>ᲠᲔᲒᲘᲡᲢᲠᲐᲪᲘᲐ</em></h1>
+
+  <div class="sec-label">მენეჯერის ინფორმაცია</div>
+  <div class="field-row">
+    <div class="field">
+      <label>სახელი / გვარი <span class="req">*</span></label>
+      <input id="mgrName" type="text" placeholder="სახელი გვარი" />
+    </div>
+    <div class="field">
+      <label>გუნდის სახელი <span class="req">*</span></label>
+      <input id="teamName" type="text" placeholder="მაგ. TbilisiSnipers" />
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label>ელ-ფოსტა <span class="req">*</span></label>
+      <input id="email" type="email" placeholder="manager@email.com" />
+    </div>
+    <div class="field">
+      <label>ტელეფონი <span class="req">*</span></label>
+      <input id="phone" type="tel" placeholder="+995 5XX XXX XXX" />
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-label">მოთამაშეები (5)</div>
+  <div id="playerCards"></div>
+  <div class="divider"></div>
+
+  <div class="agree-row">
+    <input type="checkbox" id="ag1" />
+    <label for="ag1">ვადასტურებ, რომ ყველა მოწოდებული ინფორმაცია სწორია და ვეთანხმები ტურნირის წესებსა და პირობებს.</label>
+  </div>
+  <div class="agree-row">
+    <input type="checkbox" id="ag2" />
+    <label for="ag2">ვეთანხმები პერსონალური მონაცემების დამუშავებას ტურნირის ორგანიზების მიზნებისთვის.</label>
+  </div>
+
+  <button class="submit-btn" onclick="submitForm()">რეგისტრაციის დასრულება</button>
+
+  <div class="social-footer">
+    <a class="social-link" href="https://www.tiktok.com/@anzorig91" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      TikTok
+    </a>
+    <a class="social-link" href="https://discord.gg/WCSytXr9" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c1.3-.5 2.7-.5 4.5-.5s3.2 0 4.5.5M7.5 16.5s1 1.5 4.5 1.5 4.5-1.5 4.5-1.5M5 19s-1-4-1-7a9 9 0 0 1 16 0c0 3-1 7-1 7"/></svg>
+      Discord
+    </a>
+  </div>
+</div>
+
+<div class="success" id="done">
+  <div class="s-check">✓</div>
+  <h2>რეგისტრაცია<br>დასრულდა!</h2>
+  <div class="reg-code" id="regCode">PUBG-2026-####</div>
+  <p>განაცხადი წარმატებით მიღებულია.<br>დადასტურება გაიგზავნება ელ-ფოსტაზე 24 სთ-ში.</p>
+  <div class="social-footer" style="justify-content:center">
+    <a class="social-link" href="https://www.tiktok.com/@anzorig91" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      TikTok
+    </a>
+    <a class="social-link" href="https://discord.gg/WCSytXr9" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c1.3-.5 2.7-.5 4.5-.5s3.2 0 4.5.5M7.5 16.5s1 1.5 4.5 1.5 4.5-1.5 4.5-1.5M5 19s-1-4-1-7a9 9 0 0 1 16 0c0 3-1 7-1 7"/></svg>
+      Discord
+    </a>
+  </div>
+</div>
+
+<script>
+const platOpts=['Mobile','iPad','Emulator (PC)'];
+let captainIdx=-1,reserveIdx=-1;
+const store={};
+function getVal(i,f){return(store[i]&&store[i][f])||''}
+function saveVal(i,f,v){if(!store[i])store[i]={};store[i][f]=v;}
+function toggleCaptain(i){captainIdx=(captainIdx===i)?-1:i;if(captainIdx===reserveIdx)reserveIdx=-1;renderCards();}
+function toggleReserve(i){reserveIdx=(reserveIdx===i)?-1:i;if(reserveIdx===captainIdx)captainIdx=-1;renderCards();}
+function renderCards(){
+  document.getElementById('playerCards').innerHTML=Array.from({length:5},(_,i)=>{
+    const isCap=captainIdx===i,isRes=reserveIdx===i;
+    const cardCls='player-card'+(isCap?' is-captain':isRes?' is-reserve':'');
+    const badges=(isCap?'<span class="role-badge badge-captain">კაპიტანი</span>':'')+(isRes?'<span class="role-badge badge-reserve">რეზერვი</span>':'');
+    return `<div class="${cardCls}">
+      <div class="card-head">
+        <span class="card-num">${String(i+1).padStart(2,'0')}</span>
+        <span class="card-title">მოთამაშე ${i+1}</span>
+        <div class="role-badges">${badges}</div>
+      </div>
+      <div class="card-fields">
+        <div class="field"><label>სახელი / გვარი <span class="req">*</span></label><input type="text" placeholder="სახელი გვარი" id="p${i}_name" value="${getVal(i,'name')}" oninput="saveVal(${i},'name',this.value)"/></div>
+        <div class="field"><label>PUBG Nickname <span class="req">*</span></label><input type="text" placeholder="InGameName#123" id="p${i}_nick" value="${getVal(i,'nick')}" oninput="saveVal(${i},'nick',this.value)"/></div>
+        <div class="field"><label>PUBG Player ID <span class="req">*</span></label><input type="text" placeholder="5XXXXXXXXXX" id="p${i}_pid" value="${getVal(i,'pid')}" oninput="saveVal(${i},'pid',this.value)"/></div>
+        <div class="field"><label>Discord <span class="req">*</span></label><input type="text" placeholder="@username" id="p${i}_discord" value="${getVal(i,'discord')}" oninput="saveVal(${i},'discord',this.value)"/></div>
+        <div class="field full"><label>პლატფორმა <span class="req">*</span></label>
+          <div class="plat-chips">${platOpts.map(opt=>`<div class="plat-chip"><input type="radio" name="plat${i}" id="plat${i}_${opt.replace(/[\s()]/g,'')}" value="${opt}" ${getVal(i,'plat')===opt?'checked':''} onchange="saveVal(${i},'plat','${opt}')"><label for="plat${i}_${opt.replace(/[\s()]/g,'')}">${opt}</label></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="role-row">
+        <label class="role-check${isCap?' cap-on':''}"><input type="checkbox" ${isCap?'checked':''} onchange="toggleCaptain(${i})"/><span>კაპიტანი</span></label>
+        <label class="role-check${isRes?' res-on':''}"><input type="checkbox" ${isRes?'checked':''} onchange="toggleReserve(${i})"/><span>რეზერვი</span></label>
+      </div>
+    </div>`;
+  }).join('');
+}
+function submitForm(){
+  let ok=true;
+  ['mgrName','teamName','email','phone'].forEach(id=>{const el=document.getElementById(id);if(!el.value.trim()){el.classList.add('err');ok=false}else el.classList.remove('err');});
+  for(let i=0;i<5;i++){
+    ['name','nick','pid','discord'].forEach(f=>{const el=document.getElementById(`p${i}_${f}`);if(!el||!el.value.trim()){if(el)el.classList.add('err');ok=false}else el.classList.remove('err');});
+    if(!document.querySelector(`input[name=plat${i}]:checked`))ok=false;
+  }
+  if(captainIdx===-1){alert('გთხოვთ, მონიშნოთ კაპიტანი');return;}
+  if(reserveIdx===-1){alert('გთხოვთ, მონიშნოთ რეზერვი');return;}
+  if(!document.getElementById('ag1').checked||!document.getElementById('ag2').checked){alert('გთხოვთ, დაეთანხმოთ ორივე პუნქტს');return;}
+  if(!ok){alert('გთხოვთ, შეავსოთ ყველა სავალდებულო ველი');return;}
+  document.getElementById('regCode').textContent='PUBG-2026-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('formWrap').style.display='none';
+  document.getElementById('done').style.display='block';
+}
+renderCards();
+</script>
+</body>
+</html>
